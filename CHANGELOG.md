@@ -19,6 +19,8 @@ section verbatim into the GitHub Release notes, which the admin footer shows.
 
 ### Fixed
 
+- Show all categories, including Environment, in CloneProd launch dropdowns.
+
 ## [1.2.2] - 2026-11-24
 
 ### Fixed
