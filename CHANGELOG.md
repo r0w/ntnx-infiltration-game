@@ -46,6 +46,8 @@ section verbatim into the GitHub Release notes, which the admin footer shows.
 
 - Rank tied players by time to their latest validated stage, excluding organizer waits and including help penalties, consistently across local and combined scoreboards.
 
+- Show all categories, including Environment, in CloneProd launch dropdowns.
+
 ## [1.2.2] - 2026-11-24
 
 ### Fixed
