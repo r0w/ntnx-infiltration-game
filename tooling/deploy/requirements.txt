@@ -1,0 +1,2 @@
+ntnx-ncm-dsl==4.2.1
+pywinrm==0.5.0

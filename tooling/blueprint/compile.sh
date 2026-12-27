@@ -12,7 +12,7 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-VENV="$SCRIPT_DIR/.venv"
+VENV="${CALM_VENV:-$SCRIPT_DIR/.venv}"
 SEED="$SCRIPT_DIR/seed_ci_cache.py"
 
 if [[ ! -d "$VENV" ]]; then

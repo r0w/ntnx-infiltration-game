@@ -15,6 +15,8 @@ section verbatim into the GitHub Release notes, which the admin footer shows.
 
 ### Added
 
+- Deploy NCP on a dedicated four-node HPoC with an optional command-line launcher. Check readiness, follow the Self-Service job and verify the game over HTTPS. Private images can be transferred from the operator workstation.
+
 - Run IPv6, DNS, traceroute and HTTP header probes in the SSH console, with server-side cancellation through Stop or Ctrl+C.
 
 - Resume NCP and NKP sessions with a narrated access briefing, available again through Call Tank or Call the instructor.
