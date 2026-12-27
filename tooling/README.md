@@ -2,8 +2,14 @@
 
 The `tooling/` directory holds the two Calm artifacts an operator uploads to Prism Self-Service to deploy the game, plus archived earlier blueprint generations kept for reference.
 
+For a fresh, dedicated four-node HPoC, the optional
+[NCP launcher](deploy/README.md) builds and imports both artifacts, follows the
+same Self-Service application and verifies the serving game. Run its read-only
+check before a launch. Choose one installation path for each lab.
+
 ```
 tooling/
+├── deploy/                      ← NCP launcher, requirements and instructions
 ├── runbook_prerequisites.json   ← Calm Runbook (one-off per PC)
 ├── blueprint/                   ← Calm Blueprint source + tooling
 │   ├── blueprint.py             (calm-dsl)

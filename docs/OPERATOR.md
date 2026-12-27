@@ -13,7 +13,7 @@ Book one **dedicated HPoC cluster** using the custom runbook (**4 nodes for the 
 - Flow Networking, Advanced networking and Leap available.
 - **Intelligent Operations** enabled for the report and automation stages.
 
-Use `hpoc` for a dedicated lab, including a single-node HPoC. On a 4-node HPoC, installation removes one node for players to add back; on a single node, removal is skipped and the expansion stage is unavailable.
+Use `hpoc` for a dedicated lab. On a four-node HPoC, installation removes the fourth host. Players open the expansion wizard, report the discoverable serial number and leave without confirming expansion. Keep that host discoverable for the next player. On a single node, removal is skipped and the expansion stage is unavailable.
 
 Use `other` for shared clusters, where HPoC-only operations are skipped. The full installer still prepares networks, users and VMs. For an existing training world, see the optional [deployment-only variant](DEPLOYMENT_NOTES.md#shared-clusters-and-existing-installations).
 
@@ -21,11 +21,15 @@ Use `other` for shared clusters, where HPoC-only operations are skipped. The ful
 
 The admin **Cluster** tab reads `GET /api/prism/v4.2/resource-manager/products/prismops` and uses the boolean `data.isEnabled`, matching the product-specific status in Prism. The generic Domain Manager Products portfolio can disagree and is not used as a fallback. A failed request or an unrecognized response displays an unknown status rather than a disabled warning.
 
-Read access and the disabled response were verified on **PC 7.5.1.8**. Other patch versions and an enabled live cluster have not yet been verified for this fix; automated tests cover both boolean states and conflicting portfolio data. Mock mode makes no request.
+The disabled response was verified on **PC 7.5.1.8**. On **PC 7.5.2.6**, the endpoint returned `data.isEnabled = true` after activation through Prism Settings. Automated tests cover both states and conflicting portfolio data. Mock mode makes no request.
 
 To activate IOps, use **Prism Settings → Intelligent Operations** and review the resources requested by Prism before confirming. The investigation in [#136](https://github.com/r0w/ntnx-infiltration-game/issues/136) identified a POST used by the Prism UI for activation; this is distinct from the failing generic Products PUT and does not establish a portable activation contract. The activation payload, additional resource allocation and version compatibility still need separate validation before automation. This status probe only issues GET requests and never activates IOps.
 
 ## Install
+
+For a fresh, dedicated four-node HPoC, you can use the [NCP command-line launcher](../tooling/deploy/README.md). It builds the artifacts locally and runs the Self-Service steps below. Choose either the launcher or the manual procedure for a given installation. Reuse the original receipt when checking a launch.
+
+### Manual installation
 
 Download `nig-00-runbook-prerequisites.json` and `nig-01-blueprint.json` from the [latest release](https://github.com/r0w/ntnx-infiltration-game/releases/latest).
 
@@ -104,11 +108,13 @@ Scoreboard status: **paused** for a gate, **lunch** for the room lock, and **idl
 
 In **Self-Service → Apps**, the NCP blueprint provides:
 
-- **Update Game**: pull the selected image and restart; sessions persist.
+- **Update Game** pulls the selected image and restarts the game with existing sessions. An import prepared by the launcher with `--archive` reuses its pinned local build.
 - **Switch Mode**: change between `live`, `test` and `mock` on the same instance.
 - **Verify State**: check the prepared cluster (full installer only).
 
 Use a separate instance and data directory for a mock alongside a real game; Switch Mode changes the existing instance. Update and rehearse before an event.
+
+For a test run, register a disposable player. Compare the effective stage count with the enabled capabilities. Verify the Planner dashboard separately, since auto-play supplies a sample runway. At the blueprint editing exercise, save the task in the player’s numbered copy and leave it unlaunched. Keep the source blueprint untouched.
 
 ## Troubleshooting and reference
 
